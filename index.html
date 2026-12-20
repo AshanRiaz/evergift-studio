@@ -1,160 +1,85 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#35131f">
-<meta name="description" content="EverGift Studio — personalized digital birthday and anniversary surprises.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4b1027">
 <title>EverGift Studio | Every Memory Deserves a Beautiful Story</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--wine:#35131f;--wine2:#542434;--rose:#f5dfe3;--pink:#fff7f7;--gold:#d7b477;--ink:#2c2023;--muted:#786a6e;--white:#fff;--line:#eadde0;--shadow:0 18px 55px #35131f18}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--pink);color:var(--ink);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-header{background:#35131f;color:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff20}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font:600 25px "Playfair Display",serif;letter-spacing:.2px}.brand span{color:var(--gold)}.navlinks{display:flex;align-items:center;gap:25px;font-size:13px;color:#f4e9ec}.navlinks a:hover{color:var(--gold)}.navbtn,.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:13px 21px;background:var(--gold);color:#2c1a20;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}.navbtn:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}.menu{display:none;background:none;color:#fff;border:1px solid #ffffff55;border-radius:9px;padding:8px 11px}
-.hero{background:radial-gradient(circle at 80% 20%,#714052 0,#542434 27%,#35131f 68%);color:white;overflow:hidden;position:relative}.hero:after{content:"✦";position:absolute;right:10%;top:14%;font-size:150px;color:#ffffff0c}.hero-inner{min-height:540px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px;padding:75px 0}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:700}.hero h1{font:600 clamp(42px,6vw,68px)/1.08 "Playfair Display",serif;margin:18px 0}.hero h1 em{color:var(--gold);font-style:normal}.hero p{color:#eadde1;line-height:1.8;max-width:550px;font-size:15px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn-outline{background:transparent;color:white;border:1px solid #ffffff80}.gift-art{height:340px;display:grid;place-items:center;position:relative}.gift{width:190px;height:150px;background:linear-gradient(135deg,#e9c98f,#b98a4b);position:relative;border-radius:7px;box-shadow:0 28px 50px #16091066;animation:float 4s ease-in-out infinite}.gift:before{content:"";position:absolute;width:34px;height:100%;left:calc(50% - 17px);background:#f7e7c4}.gift:after{content:"";position:absolute;left:0;right:0;top:-35px;height:42px;background:#d7b477;border-radius:7px;box-shadow:0 5px 8px #16091033}.bow{position:absolute;z-index:2;top:-62px;left:50%;width:90px;height:42px;transform:translateX(-50%)}.bow:before,.bow:after{content:"";position:absolute;width:44px;height:32px;border:9px solid #e9c98f;border-radius:50% 50% 10% 50%}.bow:before{left:0;transform:rotate(25deg)}.bow:after{right:0;transform:scaleX(-1) rotate(25deg)}.spark{position:absolute;color:var(--gold);font-size:25px}.s1{top:35px;left:12%}.s2{right:10%;bottom:55px}.s3{right:17%;top:40px;font-size:16px}@keyframes float{50%{transform:translateY(-13px)}}
-section{padding:82px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 42px}.section-head .eyebrow{color:#9c6d45}.section-head h2{font:600 clamp(30px,4vw,43px) "Playfair Display",serif;margin:12px 0}.section-head p{color:var(--muted);line-height:1.7;font-size:14px}.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.package{background:white;border:1px solid var(--line);border-radius:18px;padding:28px 25px;box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column}.package.featured{border:1.5px solid var(--gold);transform:translateY(-8px)}.ribbon{position:absolute;right:18px;top:17px;color:#9a6b3f;font-size:10px;letter-spacing:1px;font-weight:700}.package .mini{font-size:11px;color:#a27758;text-transform:uppercase;letter-spacing:2px}.package h3{font:600 25px "Playfair Display",serif;margin:10px 0}.price{font:600 31px "Playfair Display",serif;color:var(--wine);margin:5px 0 18px}.price small{font:400 12px "DM Sans",sans-serif;color:var(--muted)}.package ul{padding-left:18px;color:var(--muted);font-size:13px;line-height:2.1;margin:0 0 24px;flex:1}.package .btn{width:100%;background:var(--wine);color:white}.package.featured .btn{background:var(--gold);color:#2c1a20}
-.story{background:#f8edef}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.feature{padding:25px;background:#fff;border-radius:15px;border:1px solid var(--line)}.feature .ico{font-size:27px}.feature h3{font:600 20px "Playfair Display",serif;margin:12px 0 8px}.feature p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
-.order{background:linear-gradient(140deg,#35131f,#542434);color:white}.order .section-head p{color:#e7d8dd}.order .section-head .eyebrow{color:var(--gold)}.form-card{max-width:790px;margin:auto;background:#fff;color:var(--ink);border-radius:20px;padding:32px;box-shadow:0 25px 65px #1b08104d}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#5c454c}.field input,.field select,.field textarea{width:100%;border:1px solid #e5d7dc;background:#fffafa;border-radius:10px;padding:13px 14px;font:14px "DM Sans",sans-serif;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#b88b60;box-shadow:0 0 0 3px #d7b47725}.field textarea{min-height:100px;resize:vertical}.form-note{font-size:11px;color:#84777b;line-height:1.6;margin:14px 0}.submit{width:100%;background:var(--wine);color:white;padding:15px}.status{font-size:13px;margin-top:12px;min-height:18px;color:#5c454c}.status.error{color:#b42318}.status.ok{color:#167344}
-.faq{display:grid;grid-template-columns:1fr 1fr;gap:16px}.faq article{background:white;border:1px solid var(--line);border-radius:13px;padding:20px}.faq h3{font:600 18px "Playfair Display",serif;margin:0 0 8px}.faq p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
-footer{background:#241018;color:#e9dce0;padding:35px 0;text-align:center;font-size:12px}footer .brand{font-size:22px;margin-bottom:9px}footer p{color:#bdaeb3}
-@media(max-width:760px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#35131f;padding:20px 5%;flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.navbtn{display:none}.hero-inner{grid-template-columns:1fr;text-align:center;padding:65px 0 40px;gap:0}.hero p{margin:auto}.hero-actions{justify-content:center}.gift-art{height:250px}.gift{transform:scale(.82)}.packages,.features{grid-template-columns:1fr}.package.featured{transform:none}.form-grid,.faq{grid-template-columns:1fr}.form-card{padding:22px 17px}section{padding:65px 0}}
+:root{--wine:#4b1027;--wine2:#741d3d;--pink:#ffe8e9;--pale:#fff7f5;--gold:#e8b76d;--ink:#381c27;--muted:#795d67;--line:#f0cfd2}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--pale);color:var(--ink);font-family:"DM Sans",sans-serif}a{text-decoration:none;color:inherit}.topline{background:#3a0d20;color:#fce9ed;padding:9px 5%;font-size:11px;letter-spacing:1px;display:flex;justify-content:space-between}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:#fff8f6;position:sticky;top:0;z-index:9;box-shadow:0 4px 20px #3a0d2010}.logo{font:700 25px "Playfair Display",serif;color:var(--wine)}.logo small{display:block;font:italic 11px "Playfair Display",serif;color:#9b6878}.links{display:flex;gap:28px;font-size:13px}.links a:hover{color:var(--wine2)}.navbtn,.btn{border:0;border-radius:40px;padding:13px 22px;background:var(--gold);color:#351321;font-weight:700;font-size:13px;display:inline-flex;justify-content:center;align-items:center;cursor:pointer}.hero{min-height:540px;color:white;display:flex;align-items:center;background:linear-gradient(90deg,#390d21ed 0%,#4b1027d9 43%,#4b102740 100%),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1900&q=85') center 42%/cover}.hero-inner{width:min(1120px,90%);margin:auto;padding:85px 0}.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:11px;color:var(--gold);font-weight:700}.hero h1{font:600 clamp(44px,6vw,76px)/1.05 "Playfair Display",serif;max-width:670px;margin:20px 0}.hero h1 em{color:#f3a9b9}.hero p{font:17px/1.75 "Playfair Display",serif;color:#ffedf0;max-width:510px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}.outline{background:transparent;border:1px solid var(--gold);color:#fff}.sample{font-size:10px;letter-spacing:1px;color:#ffe2e8;margin-top:28px}.section{padding:76px 5%}.heading{text-align:center;max-width:690px;margin:0 auto 38px}.heading .eyebrow{color:#a46a54}.heading h2{font:600 clamp(31px,4vw,46px) "Playfair Display",serif;color:var(--wine);margin:12px 0}.heading p{color:var(--muted);line-height:1.7;font-size:14px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1160px;margin:auto}.card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 12px 35px #55152b16;display:flex;flex-direction:column}.card img{width:100%;height:205px;object-fit:cover}.cardbody{padding:23px;display:flex;flex-direction:column;flex:1;text-align:center}.card h3{font:600 24px "Playfair Display",serif;color:var(--wine);margin:4px 0 9px}.card p{font-size:13px;color:var(--muted);line-height:1.7;min-height:66px}.price{font:600 22px "Playfair Display",serif;color:var(--wine);margin:4px 0 17px}.cardactions{display:flex;gap:9px;margin-top:auto}.cardactions a{flex:1;padding:12px 9px;font-size:12px}.demo{background:var(--wine);color:#fff}.demo:hover{background:var(--wine2)}.order{background:#fff0f0}.orderbox{max-width:760px;margin:auto;background:#fff;padding:30px;border-radius:18px;box-shadow:0 15px 40px #53142a12}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:7px}.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700}.field input,.field select,.field textarea{border:1px solid #e8cfd3;border-radius:10px;padding:13px;font:14px "DM Sans";background:#fffafa}.field textarea{min-height:90px}.orderbox .btn{width:100%;margin-top:18px;background:var(--wine);color:white}.note{font-size:11px;color:#806c73;line-height:1.6}.memory{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;max-width:1080px;margin:auto}.memory img{width:100%;height:360px;object-fit:cover;border-radius:15px;box-shadow:14px 14px 0 #f3c9cf}.memory h2{font:600 39px "Playfair Display",serif;color:var(--wine)}.memory p{line-height:1.8;color:var(--muted)}.cta{background:linear-gradient(120deg,#390d21,#741d3d);color:white;text-align:center;padding:60px 5%}.cta h2{font:600 36px "Playfair Display",serif;margin:10px}.cta p{color:#f7dce3}.cta a{margin-top:15px}footer{background:#280916;color:#e9cbd4;padding:28px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px}
+.socials{width:100%;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 4px}.socials a,.socials span{border:1px solid #875568;border-radius:30px;padding:9px 15px;color:#ffe4eb;font-size:12px}.socials .soon{color:#d7b7c1;border-style:dashed}.music-help{font-size:11px;color:#806c73;line-height:1.6;margin:0}.menu{display:none}
+@media(max-width:760px){.topline{font-size:9px}.nav{height:65px}.links{display:none}.menu{display:block;background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px}.hero{min-height:520px;background-position:62% center}.hero-inner{padding:65px 0}.hero p{font-size:15px}.cards{grid-template-columns:1fr;max-width:430px}.card img{height:220px}.grid,.memory{grid-template-columns:1fr}.memory img{height:260px}.section{padding:60px 5%}.orderbox{padding:20px}.full{grid-column:auto}}
 </style>
 </head>
 <body>
-<header>
- <div class="wrap nav">
-  <a class="brand" href="#">EverGift <span>Studio</span></a>
-  <nav class="navlinks" id="navlinks"><a href="#packages">Packages</a><a href="#experience">Experience</a><a href="#order">Place an Order</a><a href="#faq">FAQs</a></nav>
-  <a class="navbtn" href="#order">Create a Surprise</a>
-  <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
- </div>
-</header>
+<div class="topline"><span>♡ Personalized Digital Gifts</span><span>Made with Love · Made for You ♡</span></div>
+<header class="nav"><a class="logo" href="#">EverGift Studio<small>Every memory, beautifully told</small></a><nav class="links"><a href="#">Home</a><a href="#gifts">Our Gifts</a><a href="#experience">The Experience</a><a href="#order">Order</a></nav><a class="navbtn" href="#order">Create a Surprise →</a></header>
 <main>
-<section class="hero">
- <div class="wrap hero-inner">
-  <div>
-   <div class="eyebrow">A little magic, made personal</div>
-   <h1>Every Memory Deserves <em>a Beautiful Story.</em></h1>
-   <p>Turn your favourite moments into a beautiful digital surprise. Personalized birthday and anniversary experiences made with photos, heartfelt messages and music options.</p>
-   <div class="hero-actions"><a class="btn" href="#packages">Explore Packages</a><a class="btn btn-outline" href="#order">Order Your Surprise</a></div>
-  </div>
-  <div class="gift-art" aria-label="Decorative golden gift box"><span class="spark s1">✧</span><span class="spark s2">✦</span><span class="spark s3">✧</span><div class="gift"><div class="bow"></div></div></div>
- </div>
-</section>
-
-<section id="packages">
- <div class="wrap">
-  <div class="section-head"><div class="eyebrow">Choose your moment</div><h2>Make Their Day Unforgettable</h2><p>Choose a package and tell us a little about your special person. We’ll help turn your memories into a personal digital gift.</p></div>
-  <div class="packages">
-   <article class="package"><div class="mini">A sweet surprise</div><h3>Birthday Surprise</h3><div class="price">Rs. 799</div><ul><li>Personalized birthday page</li><li>Photo memories section</li><li>Special message or letter</li><li>Music option</li></ul><a class="btn" href="#order" data-package="Birthday Surprise">Choose Birthday</a></article>
-   <article class="package featured"><div class="ribbon">MOST LOVED</div><div class="mini">Celebrate your story</div><h3>Anniversary Story</h3><div class="price">Rs. 1,299</div><ul><li>Romantic anniversary website</li><li>Beautiful memory gallery</li><li>Personalized love letter</li><li>Music option</li></ul><a class="btn" href="#order" data-package="Anniversary Story">Choose Anniversary</a></article>
-   <article class="package"><div class="mini">A grand experience</div><h3>The Grand Surprise</h3><div class="price">Rs. 1,799</div><ul><li>Premium multi-section experience</li><li>Personalized photos and messages</li><li>Special reveal moments</li><li>Music option</li></ul><a class="btn" href="#order" data-package="The Grand Surprise">Choose Premium</a></article>
-  </div>
- </div>
-</section>
-
-<section class="story" id="experience">
- <div class="wrap">
-  <div class="section-head"><div class="eyebrow">More than a webpage</div><h2>A Surprise That Feels Like You</h2><p>Your story, your photos and your words come together in a shareable digital experience.</p></div>
-  <div class="features">
-   <article class="feature"><div class="ico">♡</div><h3>Made Personal</h3><p>Add names, meaningful dates, photos and a message that comes straight from the heart.</p></article>
-   <article class="feature"><div class="ico">✧</div><h3>Beautiful Moments</h3><p>Thoughtful sections, soft animations and memory displays make the surprise feel special.</p></article>
-   <article class="feature"><div class="ico">♫</div><h3>Your Music Choice</h3><p>Choose no music, provide your own audio, or request an available licensed option.</p></article>
-  </div>
- </div>
-</section>
-
-<section class="order" id="order">
- <div class="wrap">
-  <div class="section-head"><div class="eyebrow">Let's create something special</div><h2>Start Your Order</h2><p>Fill in the details below. We’ll receive your order request and contact you on WhatsApp to confirm the details.</p></div>
-  <form class="form-card" id="orderForm">
-   <div class="form-grid">
-    <div class="field"><label for="customer_name">Your name *</label><input id="customer_name" name="customer_name" required maxlength="100" placeholder="Your full name"></div>
-    <div class="field"><label for="recipient_name">Surprise for *</label><input id="recipient_name" name="recipient_name" required maxlength="100" placeholder="Recipient's name"></div>
-    <div class="field"><label for="occasion">Occasion *</label><select id="occasion" name="occasion" required><option value="">Select occasion</option><option>Birthday</option><option>Anniversary</option><option>Other Special Moment</option></select></div>
-    <div class="field"><label for="package">Package *</label><select id="package" name="package" required><option value="">Select package</option><option>Birthday Surprise - Rs. 799</option><option>Anniversary Story - Rs. 1,299</option><option>The Grand Surprise - Rs. 1,799</option></select></div>
-    <div class="field full"><label for="whatsapp">Your WhatsApp number *</label><input id="whatsapp" name="whatsapp" required inputmode="tel" maxlength="25" placeholder="03XXXXXXXXX"></div>
-    <div class="field full"><label for="special_message">Any special message or ideas? (Optional)</label><textarea id="special_message" name="special_message" maxlength="1500" placeholder="Tell us what you want included..."></textarea></div>
-   </div>
-   <p class="form-note">Please don't enter passwords, payment card details or highly sensitive information. Photos and audio are not uploaded through this form. We’ll explain the next steps privately after contacting you.</p>
-   <button class="btn submit" id="submitBtn" type="submit">Submit Order Request</button>
-   <div class="status" id="formStatus" role="status" aria-live="polite"></div>
-  </form>
- </div>
-</section>
-
-<section id="faq">
- <div class="wrap">
-  <div class="section-head"><div class="eyebrow">A few quick answers</div><h2>Frequently Asked Questions</h2></div>
-  <div class="faq">
-   <article><h3>How will I receive the surprise?</h3><p>After the details are confirmed and the experience is prepared, we’ll share a link that you can send to your special person.</p></article>
-   <article><h3>Can I choose my own photos?</h3><p>Yes. We’ll guide you through sharing the photos and other content needed for your order after confirmation.</p></article>
-   <article><h3>Can I use my own song?</h3><p>You can provide audio that you have the right to use. Music playback may depend on the recipient’s browser settings.</p></article>
-   <article><h3>When do I pay?</h3><p>We’ll contact you on WhatsApp to confirm the package, timeline and payment details before starting your order.</p></article>
-  </div>
- </div>
-</section>
-</main>
-<footer><div class="wrap"><div class="brand">EverGift <span>Studio</span></div><p>Every Memory Deserves a Beautiful Story.</p><p>© <span id="year"></span> EverGift Studio. Made with care.</p></div></footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<section class="hero"><div class="hero-inner"><div class="eyebrow">A little magic, made personal ♡</div><h1>Make their day <em>unforgettable.</em></h1><p>Beautiful, personalized digital surprises for birthdays, anniversaries and all the moments worth remembering.</p><div class="actions"><a class="btn" href="#gifts">✿ Explore the Gifts →</a><a class="btn outline" href="#experience">▶ See the Experience</a></div><div class="sample">SAMPLE PREVIEW · PHOTOS AND WORDING CAN BE PERSONALIZED</div></div></section>
+<section class="section" id="gifts"><div class="heading"><div class="eyebrow">The Collection</div><h2>Thoughtful gifts. Lasting feelings.</h2><p>Choose a moment. We’ll turn your photos, words and memories into a digital gift made just for someone special.</p></div>
+<div class="cards">
+<article class="card"><img src="https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=900&q=85" alt="Romantic birthday cake with candles"><div class="cardbody"><h3>🎁 Birthday Surprise</h3><p>A joyful page with photos, a heartfelt note, music and a little birthday magic.</p><div class="price">Starting at Rs. 799</div><div class="cardactions"><a class="btn demo" href="birthday-demo.html">View Demo ▶</a><a class="btn" href="#order" data-package="Birthday Surprise - Rs. 799">Order Now →</a></div></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=900&q=85" alt="Romantic red roses"><div class="cardbody"><h3>♥ Anniversary Story</h3><p>Your journey together, from the first hello to all the memories still to come.</p><div class="price">Starting at Rs. 1,299</div><div class="cardactions"><a class="btn demo" href="anniversary-demo.html">View Demo ▶</a><a class="btn" href="#order" data-package="Anniversary Story - Rs. 1,299">Order Now →</a></div></div></article>
+<article class="card"><img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=900&q=85" alt="Elegant wrapped gift box"><div class="cardbody"><h3>✿ The Grand Surprise</h3><p>A premium experience with interactive moments, a private gallery feel and more.</p><div class="price">Starting at Rs. 1,799</div><div class="cardactions"><a class="btn demo" href="birthday-demo.html">View Sample ▶</a><a class="btn" href="#order" data-package="The Grand Surprise - Rs. 1,799">Order Now →</a></div></div></article>
+</div></section>
+<section class="section" id="experience" style="background:#4b1027;color:white"><div class="memory"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1100&q=85" alt="Couple sharing a romantic moment"><div><div class="eyebrow">More than a link</div><h2 style="color:#fff">Your memories, their sweetest surprise.</h2><p style="color:#f3dce2">Every EverGift is made around your story. Add your favourite pictures, dates, a song that means something and words only you could write. We’ll bring it together in a beautiful page.</p><a class="btn" href="#order">Create Your Surprise →</a></div></div></section>
+<section class="section"><div class="heading"><div class="eyebrow">A little note</div><h2>Some feelings deserve more than a text.</h2><p><i>If I could wrap every beautiful memory into one gift, I would. Until then, here’s a little piece of my heart, made just for you.</i><br><b>With love, always ♡</b></p></div></section>
+<section class="section order" id="order"><div class="heading"><div class="eyebrow">Let's make it personal</div><h2>Start Your Order</h2><p>Share a few details. Your WhatsApp will open with your order message ready to send.</p></div>
+<form class="orderbox" id="orderForm"><div class="grid">
+<div class="field"><label for="customer">Your name *</label><input id="customer" name="customer" required maxlength="100" placeholder="Your name"></div>
+<div class="field"><label for="recipient">Surprise for *</label><input id="recipient" name="recipient" required maxlength="100" placeholder="Recipient's name"></div>
+<div class="field"><label for="occasion">Occasion *</label><select id="occasion" name="occasion" required><option value="">Choose occasion</option><option>Birthday</option><option>Anniversary</option><option>Other special moment</option></select></div>
+<div class="field"><label for="package">Package *</label><select id="package" name="package" required><option value="">Choose package</option><option>Birthday Surprise - Rs. 799</option><option>Anniversary Story - Rs. 1,299</option><option>The Grand Surprise - Rs. 1,799</option></select></div>
+<div class="field full"><label for="phone">Your WhatsApp number *</label><input id="phone" name="phone" required inputmode="tel" placeholder="03XXXXXXXXX"></div>
+<div class="field full"><label for="message">Special message or ideas (optional)</label><textarea id="message" name="message" maxlength="1500" placeholder="Tell us what you'd like..."></textarea></div>
+<div class="field full"><label for="musicChoice">Music preference *</label><select id="musicChoice" name="musicChoice" required><option value="">Choose music option</option><option>I want to provide my own song</option><option>No music</option><option>Please suggest an available licensed song</option></select></div>
+<div class="field full"><label for="songFile">Choose your song (optional audio preview)</label><input id="songFile" type="file" accept="audio/*"><audio id="songPreview" controls hidden style="width:100%;margin-top:8px"></audio><p class="music-help">You can preview your selected audio here. It is not uploaded or saved by this website. When WhatsApp opens, attach the audio file manually in the chat.</p></div>
+</div><p class="note">These are sample previews. Your final gift can be personalized with your own names, photos, message and suitable music. Please don't submit passwords or payment details here.</p><button class="btn" type="submit">Submit Order on WhatsApp →</button><p id="status" class="note" aria-live="polite"></p></form></section>
+<section class="cta"><div class="eyebrow">Made with love</div><h2>Ready to surprise someone special?</h2><p>Tell us the occasion. We’ll help you create a gift they’ll remember.</p><a class="btn" href="https://wa.me/923496057887?text=Hello%20EverGift%20Studio%2C%20I%20want%20to%20know%20more%20about%20your%20digital%20gifts.">☏ Chat with us on WhatsApp →</a></section>
+</main><footer><span>© 2026 EverGift Studio</span><span>Every Memory Deserves a Beautiful Story.</span><span>Made with ♡</span>
+<div class="socials"><strong style="width:100%;text-align:center;color:#fff0f3;font-size:13px">Follow EverGift Studio</strong><span>Instagram · @evergift.studio — Coming Soon</span><span>TikTok · @evergiftstudio — Coming Soon</span><span>Facebook · EverGift Studio — Coming Soon</span></div>
+</footer>
 <script>
-/* Add your Supabase Project URL and Publishable (anon) key below.
-   Never put your Supabase Secret / service_role key in this file. */
-const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY";
+document.querySelectorAll("[data-package]").forEach(a=>a.addEventListener("click",()=>{
+  document.getElementById("package").value=a.dataset.package;
+  if(a.dataset.package.startsWith("Birthday"))document.getElementById("occasion").value="Birthday";
+  if(a.dataset.package.startsWith("Anniversary"))document.getElementById("occasion").value="Anniversary";
+}));
 
-const menuBtn = document.getElementById("menuBtn");
-const navlinks = document.getElementById("navlinks");
-menuBtn.addEventListener("click", () => navlinks.classList.toggle("open"));
-navlinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navlinks.classList.remove("open")));
-document.getElementById("year").textContent = new Date().getFullYear();
-
-document.querySelectorAll("[data-package]").forEach(link => {
-  link.addEventListener("click", () => {
-    const value = link.dataset.package;
-    const select = document.getElementById("package");
-    select.value = value === "Birthday Surprise" ? "Birthday Surprise - Rs. 799" :
-      value === "Anniversary Story" ? "Anniversary Story - Rs. 1,299" : "The Grand Surprise - Rs. 1,799";
-    const occasion = document.getElementById("occasion");
-    if (value === "Birthday Surprise") occasion.value = "Birthday";
-    if (value === "Anniversary Story") occasion.value = "Anniversary";
-  });
+const songInput = document.getElementById("songFile");
+const songPreview = document.getElementById("songPreview");
+let selectedSongUrl = null;
+songInput.addEventListener("change",()=>{
+  if(selectedSongUrl) URL.revokeObjectURL(selectedSongUrl);
+  const file = songInput.files && songInput.files[0];
+  if(!file){songPreview.pause();songPreview.removeAttribute("src");songPreview.hidden=true;return;}
+  selectedSongUrl = URL.createObjectURL(file);
+  songPreview.src = selectedSongUrl;
+  songPreview.hidden = false;
+  songPreview.load();
 });
 
-document.getElementById("orderForm").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const status = document.getElementById("formStatus");
-  const button = document.getElementById("submitBtn");
-  status.className = "status";
-  if (SUPABASE_URL.includes("PASTE_") || SUPABASE_PUBLISHABLE_KEY.includes("PASTE_")) {
-    status.textContent = "The order form is ready, but Supabase connection details still need to be added before orders can be submitted.";
-    status.classList.add("error");
-    return;
-  }
-  const data = Object.fromEntries(new FormData(event.currentTarget).entries());
-  data.payment_status = "Pending";
-  data.order_status = "New";
-  button.disabled = true;
-  button.textContent = "Submitting...";
-  try {
-    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-    const { error } = await client.from("orders").insert([data]);
-    if (error) throw error;
-    status.textContent = "Your order request has been submitted! We’ll contact you on WhatsApp soon.";
-    status.classList.add("ok");
-    event.currentTarget.reset();
-  } catch (error) {
-    status.textContent = "We couldn't submit your request right now. Please contact us directly on WhatsApp: +92 349 605 7887.";
-    status.classList.add("error");
-    console.error("Order submission error:", error);
-  } finally {
-    button.disabled = false;
-    button.textContent = "Submit Order Request";
-  }
+document.getElementById("orderForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.currentTarget).entries());
+  const song = songInput.files && songInput.files[0] ? songInput.files[0].name : "No audio file selected";
+  const msg=[
+    "Hello EverGift Studio! I want to place an order.","",
+    "Customer: "+d.customer,
+    "Surprise for: "+d.recipient,
+    "Occasion: "+d.occasion,
+    "Package: "+d.package,
+    "My WhatsApp: "+d.phone,
+    "Special message: "+(d.message||"Not provided"),
+    "Music preference: "+d.musicChoice,
+    "Selected audio filename: "+song,
+    songInput.files && songInput.files[0] ? "I will attach my selected audio file in this WhatsApp chat." : ""
+  ].filter(Boolean).join("\n");
+  document.getElementById("status").textContent = songInput.files && songInput.files[0]
+    ? "WhatsApp is opening. Please press Send there, then attach your selected audio file in the chat."
+    : "WhatsApp is opening. Please press Send there to submit your order.";
+  window.location.href="https://wa.me/923496057887?text="+encodeURIComponent(msg);
 });
 </script>
-</body>
-</html>
+</body></html>
