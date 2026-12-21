@@ -111,7 +111,9 @@ form.addEventListener("submit",async e=>{
     statusEl.textContent="Your order has been received on the website. We will contact you on WhatsApp.";
     statusEl.style.color="#167344";form.reset();
   }catch(err){
-    console.error(err);statusEl.textContent="Website submission failed. Please use the WhatsApp order button or try again later.";
+    console.error(err);
+statusEl.textContent = "Error: " + (err.message || JSON.stringify(err));
+statusEl.style.color = "#a13a45";
     statusEl.style.color="#a13a45";
   }finally{btn.disabled=false;btn.textContent="Submit Order on Website";}
 });
