@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EverGift Studio | Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff5f7;color:#35131f;font-family:Arial,sans-serif;padding:25px}
+.container{max-width:450px;margin:65px auto;background:white;padding:28px;border-radius:18px;box-shadow:0 5px 25px #0001}
+h2{text-align:center;color:#4b1027}
+input,button{width:100%;padding:14px;margin:10px 0;border-radius:9px;font-size:15px}
+input{border:1px solid #ddd}
+button{background:#4b1027;color:white;border:0;font-weight:bold}
+#dashboard{display:none}
+#message{text-align:center;color:#a12d50}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>EverGift Studio ❤️</h2>
+<p style="text-align:center">Private Admin Login</p>
+
+<div id="login">
+<input id="email" type="email" placeholder="Admin email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<div id="dashboard">
+<h3>Welcome, Admin!</h3>
+<p>You are successfully logged in.</p>
+<p>Order management dashboard is ready for the next setup.</p>
+<button onclick="logout()">Logout</button>
+</div>
+
+<p id="message"></p>
+</div>
+
+<script>
+const SUPABASE_URL = "https://vtnmysmzaaoiqevxpytu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_N0JJ8nCrQBjUA6iVNFsy2g_vn0O6lx_";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+async function checkSession(){
+ const {data:{session}} = await db.auth.getSession();
+ showDashboard(!!session);
+}
+
+function showDashboard(loggedIn){
+ document.getElementById("login").style.display=loggedIn?"none":"block";
+ document.getElementById("dashboard").style.display=loggedIn?"block":"none";
+}
+
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const message=document.getElementById("message");
+
+ message.textContent="Checking login...";
+ const {error}=await db.auth.signInWithPassword({email,password});
+
+ if(error){
+  message.textContent=error.message;
+  return;
+ }
+ message.textContent="";
+ showDashboard(true);
+}
+
+async function logout(){
+ await db.auth.signOut();
+ showDashboard(false);
+ document.getElementById("message").textContent="Logged out successfully.";
+}
+
+checkSession();
+</script>
+</body>
+</html>
