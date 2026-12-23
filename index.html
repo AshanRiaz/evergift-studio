@@ -14,7 +14,8 @@
 </head>
 <body>
 <div class="topline"><span>♡ Personalized Digital Gifts</span><span>Made with Love · Made for You ♡</span></div>
-<header class="nav"><a class="logo" href="#">EverGift Studio<small>Every memory, beautifully told</small></a><nav class="links"><a href="#">Home</a><a href="#gifts">Our Gifts</a><a href="#experience">The Experience</a><a href="#order">Order</a></nav><a class="navbtn" href="#order">Create a Surprise →</a></header>
+<header class="nav"><a class="logo" href="#">EverGift Studio<small>Every memory, beautifully told</small></a><nav class="links"><a href="#">Home</a><a href="#gifts">Our Gifts</a><a href="#experience">The Experience</a><a 
+<a href="#order">Order</a><a href="#track">Track Order</a></nav>           class="navbtn" href="#order">Create a Surprise →</a></header>
 <main>
 <section class="hero"><div class="hero-inner"><div class="eyebrow">A little magic, made personal ♡</div><h1>Make their day <em>unforgettable.</em></h1><p>Beautiful, personalized digital surprises for birthdays, anniversaries and all the moments worth remembering.</p><div class="actions"><a class="btn" href="#gifts">✿ Explore the Gifts →</a><a class="btn outline" href="#experience">▶ See the Experience</a></div><div class="sample">SAMPLE PREVIEW · PHOTOS AND WORDING CAN BE PERSONALIZED</div></div></section>
 <section class="section" id="gifts"><div class="heading"><div class="eyebrow">The Collection</div><h2>Thoughtful gifts. Lasting feelings.</h2><p>Choose a moment. We’ll turn your photos, words and memories into a digital gift made just for someone special.</p></div>
@@ -30,11 +31,35 @@
 <div class="field"><label for="customer">Your name *</label><input id="customer" name="customer" required maxlength="100" placeholder="Your name"></div>
 <div class="field"><label for="recipient">Surprise for *</label><input id="recipient" name="recipient" required maxlength="100" placeholder="Recipient's name"></div>
 <div class="field"><label for="occasion">Occasion *</label><select id="occasion" name="occasion" required><option value="">Choose occasion</option><option>Birthday</option><option>Anniversary</option><option>Other special moment</option></select></div>
-<div class="field"><label for="package">Package *</label><select id="package" name="package" required><option value="">Choose package</option><option>Birthday Surprise - Rs. 799</option><option>Anniversary Story - Rs. 1,299</option><option>The Grand Surprise - Rs. 1,799</option></select></div>
+<div class="field"><label for="package">Package *</label><select id="package" name="package" required><option value="">Choose package</option><option>Birthday Surprise - Rs. 699</option><option>Anniversary Story - Rs. 999</option><option>The Grand Surprise - Rs.1,499</option></select></div>
 <div class="field full"><label for="phone">Your WhatsApp number *</label><input id="phone" name="phone" required inputmode="tel" placeholder="03XXXXXXXXX"></div>
 <div class="field full"><label for="message">Special message or ideas (optional)</label><textarea id="message" name="message" maxlength="1500" placeholder="Tell us what you'd like..."></textarea></div>
 <div class="field full"><label for="musicChoice">Music preference *</label><select id="musicChoice" name="musicChoice" required><option value="">Choose music option</option><option>I want to provide my own song</option><option>No music</option><option>Please suggest an available licensed song</option></select></div>
-</div><p class="note">These are sample previews. Your final gift can be personalized with your own names, photos, message and suitable music. Please don't submit passwords or payment details here.</p><div class="order-actions"><button class="btn" type="submit" id="websiteOrderBtn">Submit Order on Website</button><button class="btn whatsapp-btn" type="button" id="whatsappOrderBtn">Order on WhatsApp</button></div><p id="status" class="note" aria-live="polite"></p></form></section>
+</div><p class="note">These are sample previews. Your final gift can be personalized with your own names, photos, message and suitable music. Please don't submit passwords or payment details here.</p><div class="order-actions"><button class="btn" type="submit" id="websiteOrderBtn">Submit Order on Website</button><button class="btn whatsapp-btn" type="button" id="whatsappOrderBtn">Order on WhatsApp</button></div><p id="status" class="note" aria-live="polite"></p></form></section>    
+<section class="section" id="track" style="background:#fff7f5">
+  <div class="heading">
+    <div class="eyebrow">Your surprise journey</div>
+    <h2>Track Your Order ♡</h2>
+    <p>Enter your Order ID and WhatsApp number to check your latest order status.</p>
+  </div>
+
+  <div class="orderbox">
+    <div class="grid">
+      <div class="field full">
+        <label for="trackOrderId">Your Order ID</label>
+        <input id="trackOrderId" placeholder="EG-XXXXXXXXXX">
+      </div>
+      <div class="field full">
+        <label for="trackPhone">Your WhatsApp Number</label>
+        <input id="trackPhone" inputmode="tel" placeholder="03XXXXXXXXX">
+      </div>
+    </div>
+    <button class="btn" id="trackBtn" type="button" style="width:100%;margin-top:15px;background:#4b1027;color:white">
+      Track My Order →
+    </button>
+    <div id="trackingResult" style="margin-top:20px;text-align:center" aria-live="polite"></div>
+  </div>
+</section>
 <section class="cta"><div class="eyebrow">Made with love</div><h2>Ready to surprise someone special?</h2><p>Tell us the occasion. We’ll help you create a gift they’ll remember.</p><a class="btn" href="https://wa.me/923496057887?text=Hello%20EverGift%20Studio%2C%20I%20want%20to%20know%20more%20about%20your%20digital%20gifts.">☏ Chat with us on WhatsApp →</a></section>
 </main><footer><span>© 2026 EverGift Studio</span><span>Every Memory Deserves a Beautiful Story.</span><span>Made with ♡</span>
 
@@ -58,65 +83,199 @@ Follow EverGift Studio
 /* Add the project's Supabase URL and Publishable key here.
    Never place the Secret/service_role key in public website code. */
 
-const SUPABASE_URL = "https://vtnmysmzaaoiqevxpytu.supabase.co";
 
+
+const SUPABASE_URL = "https://vtnmysmzaaoiqevxpytu.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_N0JJ8nCrQBjUA6iVNFsy2g_vn0O6lx_";
 
-document.querySelectorAll("[data-package]").forEach(a=>a.addEventListener("click",()=>{
-  document.getElementById("package").value=a.dataset.package;
-  if(a.dataset.package.startsWith("Birthday"))document.getElementById("occasion").value="Birthday";
-  if(a.dataset.package.startsWith("Anniversary"))document.getElementById("occasion").value="Anniversary";
-}));
-const form=document.getElementById("orderForm");
-const statusEl=document.getElementById("status");
-function collectOrder(){
-  if(!form.reportValidity()) return null;
-  const d=Object.fromEntries(new FormData(form).entries());
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+document.querySelectorAll("[data-package]").forEach(a => {
+  a.addEventListener("click", () => {
+    document.getElementById("package").value = a.dataset.package;
+    if (a.dataset.package.startsWith("Birthday"))
+      document.getElementById("occasion").value = "Birthday";
+    if (a.dataset.package.startsWith("Anniversary"))
+      document.getElementById("occasion").value = "Anniversary";
+  });
+});
+
+const form = document.getElementById("orderForm");
+const statusEl = document.getElementById("status");
+
+function collectOrder() {
+  if (!form.reportValidity()) return null;
+  const d = Object.fromEntries(new FormData(form).entries());
+
   return {
-    customer_name:d.customer, recipient_name:d.recipient, occasion:d.occasion,
-    package:d.package, whatsapp:d.phone, special_message:d.message||"",
-    music_preference:d.musicChoice||"Not specified",
-    payment_status:"Pending", order_status:"New"
+    customer_name: d.customer,
+    recipient_name: d.recipient,
+    occasion: d.occasion,
+    package: d.package,
+    whatsapp: d.phone.trim(),
+    special_message: d.message || "",
+    music_preference: d.musicChoice,
   };
 }
-document.getElementById("whatsappOrderBtn").addEventListener("click",()=>{
-  const d=collectOrder(); if(!d)return;
-  const msg=[
-    "Hello EverGift Studio! I want to place an order.","",
-    "Customer: "+d.customer_name,"Surprise for: "+d.recipient_name,
-    "Occasion: "+d.occasion,"Package: "+d.package,"WhatsApp: "+d.whatsapp,
-    "Special message: "+(d.special_message||"Not provided"),
-    "Music preference: "+d.music_preference
+
+// WhatsApp ordering remains separate.
+document.getElementById("whatsappOrderBtn").addEventListener("click", () => {
+  const d = collectOrder();
+  if (!d) return;
+
+  const msg = [
+    "Hello EverGift Studio! I want to place an order.",
+    "",
+    "Customer: " + d.customer_name,
+    "Surprise for: " + d.recipient_name,
+    "Occasion: " + d.occasion,
+    "Package: " + d.package,
+    "WhatsApp: " + d.whatsapp,
+    "Special message: " + (d.special_message || "Not provided"),
+    "Music preference: " + d.music_preference
   ].join("\n");
-  statusEl.textContent="WhatsApp is opening. Please press Send in WhatsApp to complete your order.";
-  window.open("https://wa.me/923496057887?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
+
+  statusEl.textContent =
+    "WhatsApp is opening. Press Send to complete your enquiry.";
+
+  window.open(
+    "https://wa.me/923496057887?text=" + encodeURIComponent(msg),
+    "_blank"
+  );
 });
-form.addEventListener("submit",async e=>{
+
+// Website order submission.
+form.addEventListener("submit", async e => {
   e.preventDefault();
-  const d=collectOrder(); if(!d)return;
-  if(SUPABASE_URL.includes("PASTE_")||SUPABASE_PUBLISHABLE_KEY.includes("PASTE_")){
-    statusEl.textContent="Website order saving is not connected yet. Please use the separate WhatsApp order button until Supabase is connected.";
-    statusEl.style.color="#a13a45"; return;
-  }
-  const btn=document.getElementById("websiteOrderBtn");
-  btn.disabled=true;btn.textContent="Submitting...";
-  try{
-    const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-    const {error}=await client.from("orders").insert([{
-      customer_name:d.customer_name,recipient_name:d.recipient_name,occasion:d.occasion,
-      package:d.package,whatsapp:d.whatsapp,special_message:
-      [d.special_message,"Music preference: "+d.music_preference].filter(Boolean).join("\n"),
-      payment_status:d.payment_status,order_status:d.order_status
-    }]);
-    if(error)throw error;
-    statusEl.textContent="Your order has been received on the website. We will contact you on WhatsApp.";
-    statusEl.style.color="#167344";form.reset();
-  }catch(err){
+
+  const d = collectOrder();
+  if (!d) return;
+
+  const btn = document.getElementById("websiteOrderBtn");
+  btn.disabled = true;
+  btn.textContent = "Submitting...";
+
+  const completeMessage = [
+    d.special_message,
+    "Music preference: " + d.music_preference
+  ].filter(Boolean).join("\n");
+
+  try {
+    const { data, error } = await db.rpc("submit_evergift_order", {
+      p_customer_name: d.customer_name,
+      p_recipient_name: d.recipient_name,
+      p_occasion: d.occasion,
+      p_package: d.package,
+      p_whatsapp: d.whatsapp,
+      p_special_message: completeMessage
+    });
+
+    if (error) throw error;
+
+    statusEl.style.color = "#167344";
+    statusEl.textContent =
+      "Your order has been received! Your Order ID is: " + data;
+
+    // Show the new Order ID in the tracking form.
+    document.getElementById("trackOrderId").value = data;
+    document.getElementById("trackPhone").value = d.whatsapp;
+
+    form.reset();
+
+    // Keep the confirmation visible and bring it into view.
+    statusEl.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  } catch (err) {
     console.error(err);
-statusEl.textContent = "Error: " + (err.message || JSON.stringify(err));
-statusEl.style.color = "#a13a45";
-    statusEl.style.color="#a13a45";
-  }finally{btn.disabled=false;btn.textContent="Submit Order on Website";}
+    statusEl.style.color = "#a13a45";
+    statusEl.textContent = "Order submission failed: " + err.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Submit Order on Website";
+  }
+});
+
+// Customer order tracking.
+document.getElementById("trackBtn").addEventListener("click", async () => {
+  const id = document.getElementById("trackOrderId").value.trim();
+  const phone = document.getElementById("trackPhone").value.trim();
+  const result = document.getElementById("trackingResult");
+  const btn = document.getElementById("trackBtn");
+
+  if (!id || !phone) {
+    result.textContent = "Please enter both your Order ID and WhatsApp number.";
+    result.style.color = "#a13a45";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Checking...";
+  result.textContent = "";
+
+  try {
+    const { data, error } = await db.rpc("track_my_order", {
+      p_order_id: id,
+      p_whatsapp: phone
+    });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      result.textContent =
+        "No matching order found. Please check your Order ID and WhatsApp number.";
+      result.style.color = "#a13a45";
+      return;
+    }
+
+    const order = data[0];
+    const status = order.order_status || "New";
+
+    const symbols = {
+      "New": "📩",
+      "In Progress": "💝",
+      "Completed": "🎉"
+    };
+
+    const colors = {
+      "New": "#b27b24",
+      "In Progress": "#a14b72",
+      "Completed": "#167344"
+    };
+
+    result.replaceChildren();
+
+    const title = document.createElement("h3");
+    title.textContent = "Your Order Status";
+    title.style.color = "#4b1027";
+
+    const orderNumber = document.createElement("p");
+    orderNumber.textContent = "Order ID: " + order.order_id;
+
+    const statusText = document.createElement("h2");
+    statusText.textContent = (symbols[status] || "📦") + " " + status;
+    statusText.style.color = colors[status] || "#4b1027";
+
+    const description = document.createElement("p");
+    description.textContent =
+      status === "Completed"
+        ? "Your digital surprise is completed. Thank you for choosing EverGift Studio!"
+        : status === "In Progress"
+        ? "We're creating your special surprise. Stay excited!"
+        : "We've received your order. We'll start working on your surprise soon!";
+
+    result.append(title, orderNumber, statusText, description);
+
+  } catch (err) {
+    console.error(err);
+    result.textContent = "Unable to check your order: " + err.message;
+    result.style.color = "#a13a45";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Track My Order →";
+  }
 });
 </script>
 </body></html>
