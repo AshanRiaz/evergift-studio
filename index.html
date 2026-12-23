@@ -46,27 +46,26 @@
 <div class="field full"><label for="musicChoice">Music preference *</label><select id="musicChoice" name="musicChoice" required><option value="">Choose music option</option><option>I want to provide my own song</option><option>No music</option><option>Please suggest an available licensed song</option></select></div>
 </div><p class="note">These are sample previews. Your final gift can be personalized with your own names, photos, message and suitable music. Please don't submit passwords or payment details here.</p><div class="order-actions"><button class="btn" type="submit" id="websiteOrderBtn">Submit Order on Website</button><button class="btn whatsapp-btn" type="button" id="whatsappOrderBtn">Order on WhatsApp</button></div><p id="status" class="note" aria-live="polite"></p></form></section>    
 <section class="section" id="track" style="background:#fff7f5">
+<section class="section" id="track" style="background:#fff7f5">
   <div class="heading">
     <div class="eyebrow">Your surprise journey</div>
     <h2>Track Your Order ♡</h2>
-    <p>Enter your Order ID and WhatsApp number to check your latest order status.</p>
+    <p>Enter your Order ID to check your latest order status.</p>
   </div>
 
   <div class="orderbox">
-    <div class="grid">
-      <div class="field full">
-        <label for="trackOrderId">Your Order ID</label>
-        <input id="trackOrderId" placeholder="EG-XXXXXXXXXX">
-      </div>
-      <div class="field full">
-        <label for="trackPhone">Your WhatsApp Number</label>
-        <input id="trackPhone" inputmode="tel" placeholder="03XXXXXXXXX">
-      </div>
+    <div class="field">
+      <label for="trackOrderId">Your Order ID</label>
+      <input id="trackOrderId" placeholder="EG-XXXXXXXXXX">
     </div>
-    <button class="btn" id="trackBtn" type="button" style="width:100%;margin-top:15px;background:#4b1027;color:white">
+
+    <button class="btn" id="trackBtn" type="button"
+      style="width:100%;margin-top:15px;background:#4b1027;color:white">
       Track My Order →
     </button>
-    <div id="trackingResult" style="margin-top:20px;text-align:center" aria-live="polite"></div>
+
+    <div id="trackingResult"
+      style="margin-top:20px;text-align:center" aria-live="polite"></div>
   </div>
 </section>
 <section class="cta"><div class="eyebrow">Made with love</div><h2>Ready to surprise someone special?</h2><p>Tell us the occasion. We’ll help you create a gift they’ll remember.</p><a class="btn" href="https://wa.me/923496057887?text=Hello%20EverGift%20Studio%2C%20I%20want%20to%20know%20more%20about%20your%20digital%20gifts.">☏ Chat with us on WhatsApp →</a></section>
@@ -223,14 +222,14 @@ statusEl.appendChild(copyBtn);
 });
 
 // Customer order tracking.
+// Customer order tracking using Order ID only.
 document.getElementById("trackBtn").addEventListener("click", async () => {
   const id = document.getElementById("trackOrderId").value.trim();
-  const phone = document.getElementById("trackPhone").value.replace(/\D/g, "");
   const result = document.getElementById("trackingResult");
   const btn = document.getElementById("trackBtn");
 
-  if (!id || !phone) {
-    result.textContent = "Please enter both your Order ID and WhatsApp number.";
+  if (!id) {
+    result.textContent = "Please enter your Order ID.";
     result.style.color = "#a13a45";
     return;
   }
@@ -240,61 +239,45 @@ document.getElementById("trackBtn").addEventListener("click", async () => {
   result.textContent = "";
 
   try {
-    const { data, error } = await db.rpc("track_my_order", {
-      p_order_id: id,
-      p_whatsapp: phone
-    });
+    const { data, error } = await db
+      .from("orders")
+      .select("order_id, order_status")
+      .eq("order_id", id)
+      .maybeSingle();
 
     if (error) throw error;
 
-    if (!data || data.length === 0) {
-      result.textContent =
-        "No matching order found. Please check your Order ID and WhatsApp number.";
+    if (!data) {
+      result.textContent = "No matching order found. Please check your Order ID.";
       result.style.color = "#a13a45";
       return;
     }
 
-    const order = data[0];
-    const status = order.order_status || "New";
-
-    const symbols = {
-      "New": "📩",
-      "In Progress": "💝",
-      "Completed": "🎉"
-    };
-
-    const colors = {
-      "New": "#b27b24",
-      "In Progress": "#a14b72",
-      "Completed": "#167344"
-    };
-
-    result.replaceChildren();
+    const status = data.order_status;
 
     const title = document.createElement("h3");
     title.textContent = "Your Order Status";
     title.style.color = "#4b1027";
 
     const orderNumber = document.createElement("p");
-    orderNumber.textContent = "Order ID: " + order.order_id;
+    orderNumber.textContent = "Order ID: " + data.order_id;
 
     const statusText = document.createElement("h2");
-    statusText.textContent = (symbols[status] || "📦") + " " + status;
-    statusText.style.color = colors[status] || "#4b1027";
+    statusText.textContent =
+      status === "Completed" ? "🎉 Completed" : "💝 In Process";
+    statusText.style.color =
+      status === "Completed" ? "#167344" : "#a14b72";
 
     const description = document.createElement("p");
     description.textContent =
       status === "Completed"
-        ? "Your digital surprise is completed. Thank you for choosing EverGift Studio!"
-        : status === "In Progress"
-        ? "We're creating your special surprise. Stay excited!"
-        : "We've received your order. We'll start working on your surprise soon!";
+        ? "Your digital surprise is ready. Thank you for choosing EverGift Studio!"
+        : "We're creating your special surprise. Stay excited!";
 
-    result.append(title, orderNumber, statusText, description);
+    result.replaceChildren(title, orderNumber, statusText, description);
 
   } catch (err) {
-    console.error(err);
-    result.textContent = "Unable to check your order: " + err.message;
+    result.textContent = "Unable to check order: " + err.message;
     result.style.color = "#a13a45";
   } finally {
     btn.disabled = false;
@@ -302,4 +285,5 @@ document.getElementById("trackBtn").addEventListener("click", async () => {
   }
 });
 </script>
-</body></html>
+</body>
+</html>
