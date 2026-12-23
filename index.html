@@ -239,28 +239,28 @@ document.getElementById("trackBtn").addEventListener("click", async () => {
   result.textContent = "";
 
   try {
-    const { data, error } = await db
-      .from("orders")
-      .select("order_id, order_status")
-      .eq("order_id", id)
-      .maybeSingle();
+    const { data, error } = await db.rpc("track_order_status", {
+  p_order_id:
+});
 
-    if (error) throw error;
+if (error) throw error;
 
-    if (!data) {
-      result.textContent = "No matching order found. Please check your Order ID.";
-      result.style.color = "#a13a45";
-      return;
-    }
+if (!data || data.length === 0) {
+  result.textContent = "No matching order found. Please check your Order ID.";
+  result.style.color = "#a13a45";
+  return;
+}
 
-    const status = data.order_status;
+const order = data[0];
 
-    const title = document.createElement("h3");
-    title.textContent = "Your Order Status";
-    title.style.color = "#4b1027";
+ const status = order.order_status || "New";
 
-    const orderNumber = document.createElement("p");
-    orderNumber.textContent = "Order ID: " + data.order_id;
+const title = document.createElement("h3");
+title.textContent = "Your Order Status";
+title.style.color = "#4b1027";
+
+const orderNumber = document.createElement("p");
+orderNumber.textContent = "Order ID: " + order.order_id;
 
     const statusText = document.createElement("h2");
     statusText.textContent =
