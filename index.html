@@ -221,8 +221,149 @@ statusEl.appendChild(copyBtn);
   }
 });
 
-// Customer order tracking.
-// Customer order tracking using Order ID only.
+
+<script>
+const SUPABASE_URL = "https://vtnmysmzaaoiqevxpytu.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_N0JJ8nCrQBjUA6iVNFsy2g_vn0O6lx_";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+// Select package automatically
+document.querySelectorAll("[data-package]").forEach(a => {
+  a.addEventListener("click", () => {
+    document.getElementById("package").value = a.dataset.package;
+
+    if (a.dataset.package.startsWith("Birthday"))
+      document.getElementById("occasion").value = "Birthday";
+
+    if (a.dataset.package.startsWith("Anniversary"))
+      document.getElementById("occasion").value = "Anniversary";
+  });
+});
+
+const form = document.getElementById("orderForm");
+const statusEl = document.getElementById("status");
+
+// Collect order details
+function collectOrder() {
+  if (!form.reportValidity()) return null;
+
+  const d = Object.fromEntries(new FormData(form).entries());
+
+  return {
+    customer_name: d.customer,
+    recipient_name: d.recipient,
+    occasion: d.occasion,
+    package: d.package,
+    whatsapp: d.phone.trim(),
+    special_message: d.message || "",
+    music_preference: d.musicChoice
+  };
+}
+
+// WhatsApp order
+document.getElementById("whatsappOrderBtn").addEventListener("click", () => {
+  const d = collectOrder();
+  if (!d) return;
+
+  const msg = [
+    "Hello EverGift Studio! I want to place an order.",
+    "",
+    "Customer: " + d.customer_name,
+    "Surprise for: " + d.recipient_name,
+    "Occasion: " + d.occasion,
+    "Package: " + d.package,
+    "WhatsApp: " + d.whatsapp,
+    "Special message: " + (d.special_message || "Not provided"),
+    "Music preference: " + d.music_preference
+  ].join("\n");
+
+  statusEl.textContent =
+    "WhatsApp is opening. Press Send to complete your enquiry.";
+
+  window.open(
+    "https://wa.me/923496057887?text=" + encodeURIComponent(msg),
+    "_blank"
+  );
+});
+
+// Website order submission
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const d = collectOrder();
+  if (!d) return;
+
+  const btn = document.getElementById("websiteOrderBtn");
+  btn.disabled = true;
+  btn.textContent = "Submitting...";
+
+  const completeMessage = [
+    d.special_message,
+    "Music preference: " + d.music_preference
+  ].filter(Boolean).join("\n");
+
+  try {
+    const { data, error } = await db.rpc("submit_evergift_order", {
+      p_customer_name: d.customer_name,
+      p_recipient_name: d.recipient_name,
+      p_occasion: d.occasion,
+      p_package: d.package,
+      p_whatsapp: d.whatsapp,
+      p_special_message: completeMessage
+    });
+
+    if (error) throw error;
+
+    statusEl.style.color = "#167344";
+    statusEl.replaceChildren();
+
+    const confirmation = document.createElement("p");
+    confirmation.textContent =
+      "Your order has been received! Your Order ID is: " + data;
+
+    const copyBtn = document.createElement("button");
+    copyBtn.type = "button";
+    copyBtn.textContent = "📋 Copy Order ID";
+    copyBtn.style.cssText =
+      "display:block;margin:12px auto;padding:12px 20px;background:#4b1027;color:white;border:0;border-radius:10px;font-weight:bold;cursor:pointer;";
+
+    copyBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(data);
+        copyBtn.textContent = "✓ Order ID Copied!";
+      } catch (err) {
+        copyBtn.textContent = "Copy failed";
+      }
+    };
+
+    statusEl.append(confirmation, copyBtn);
+
+    document.getElementById("trackOrderId").value = data;
+
+    form.reset();
+
+    statusEl.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  } catch (err) {
+    console.error(err);
+    statusEl.style.color = "#a13a45";
+    statusEl.textContent =
+      "Order submission failed: " + err.message;
+
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Submit Order on Website";
+  }
+});
+
+// Customer order tracking using Order ID only
 document.getElementById("trackBtn").addEventListener("click", async () => {
   const id = document.getElementById("trackOrderId").value.trim();
   const result = document.getElementById("trackingResult");
@@ -240,31 +381,32 @@ document.getElementById("trackBtn").addEventListener("click", async () => {
 
   try {
     const { data, error } = await db.rpc("track_order_status", {
-  p_order_id:
-});
+      p_order_id: id
+    });
 
-if (error) throw error;
+    if (error) throw error;
 
-if (!data || data.length === 0) {
-  result.textContent = "No matching order found. Please check your Order ID.";
-  result.style.color = "#a13a45";
-  return;
-}
+    if (!data || data.length === 0) {
+      result.textContent =
+        "No matching order found. Please check your Order ID.";
+      result.style.color = "#a13a45";
+      return;
+    }
 
-const order = data[0];
+    const order = data[0];
+    const status = order.order_status || "New";
 
- const status = order.order_status || "New";
+    const title = document.createElement("h3");
+    title.textContent = "Your Order Status";
+    title.style.color = "#4b1027";
 
-const title = document.createElement("h3");
-title.textContent = "Your Order Status";
-title.style.color = "#4b1027";
-
-const orderNumber = document.createElement("p");
-orderNumber.textContent = "Order ID: " + order.order_id;
+    const orderNumber = document.createElement("p");
+    orderNumber.textContent = "Order ID: " + order.order_id;
 
     const statusText = document.createElement("h2");
     statusText.textContent =
       status === "Completed" ? "🎉 Completed" : "💝 In Process";
+
     statusText.style.color =
       status === "Completed" ? "#167344" : "#a14b72";
 
@@ -274,11 +416,17 @@ orderNumber.textContent = "Order ID: " + order.order_id;
         ? "Your digital surprise is ready. Thank you for choosing EverGift Studio!"
         : "We're creating your special surprise. Stay excited!";
 
-    result.replaceChildren(title, orderNumber, statusText, description);
+    result.replaceChildren(
+      title,
+      orderNumber,
+      statusText,
+      description
+    );
 
   } catch (err) {
     result.textContent = "Unable to check order: " + err.message;
     result.style.color = "#a13a45";
+
   } finally {
     btn.disabled = false;
     btn.textContent = "Track My Order →";
@@ -287,3 +435,4 @@ orderNumber.textContent = "Order ID: " + order.order_id;
 </script>
 </body>
 </html>
+
