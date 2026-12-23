@@ -225,7 +225,7 @@ statusEl.appendChild(copyBtn);
 // Customer order tracking.
 document.getElementById("trackBtn").addEventListener("click", async () => {
   const id = document.getElementById("trackOrderId").value.trim();
-  const phone = document.getElementById("trackPhone").value.trim();
+  const phone = document.getElementById("trackPhone").value.replace(/\D/g, "");
   const result = document.getElementById("trackingResult");
   const btn = document.getElementById("trackBtn");
 
